@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Écrire en français — Meses, días y números</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <p class="brand">Écrire <span>en français</span></p>
+    <p class="tagline">Practica escribir meses, días y números hasta el 20</p>
+  </header>
+
+  <nav class="topic-nav" aria-label="Temas">
+    <button class="topic-btn active" data-topic="months">Meses</button>
+    <button class="topic-btn" data-topic="days">Días</button>
+    <button class="topic-btn" data-topic="numbers">Números</button>
+  </nav>
+
+  <main>
+    <section class="exercise-picker" aria-label="Elegir ejercicio">
+      <h2 id="topic-title">Los meses</h2>
+      <p id="topic-desc" class="topic-desc">Tres formas distintas de practicar cómo se escriben.</p>
+      <div class="exercise-cards" id="exercise-cards"></div>
+    </section>
+
+    <section class="workspace hidden" id="workspace" aria-live="polite">
+      <button type="button" class="back-btn" id="back-btn">← Volver a ejercicios</button>
+      <div class="workspace-head">
+        <h2 id="exercise-title"></h2>
+        <p id="exercise-help" class="exercise-help"></p>
+        <div class="progress-row">
+          <div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
+          <p class="progress-text"><span id="progress-current">1</span> / <span id="progress-total">12</span></p>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="prompt-card">
+        <p class="prompt-label" id="prompt-label">Escribe en francés</p>
+        <p class="prompt-main" id="prompt-main"></p>
+        <p class="prompt-hint" id="prompt-hint"></p>
+      </div>
+
+      <div class="answer-area" id="answer-area">
+        <!-- filled by JS -->
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+
+      <div class="actions">
+        <button type="button" class="btn secondary" id="hint-btn">Pista</button>
+        <button type="button" class="btn secondary" id="skip-btn">Saltar</button>
+        <button type="button" class="btn primary" id="check-btn">Comprobar</button>
+        <button type="button" class="btn primary hidden" id="next-btn">Siguiente</button>
+      </div>
+    </section>
+
+    <section class="results hidden" id="results">
+      <h2>¡Bien joué!</h2>
+      <p class="score-line">Has acertado <strong id="score-correct">0</strong> de <strong id="score-total">0</strong></p>
+      <p id="score-message" class="score-message"></p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="retry-btn">Repetir ejercicio</button>
+        <button type="button" class="btn secondary" id="home-btn">Elegir otro</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Escribe sin mayúsculas ni acentos si quieres — aceptamos las dos formas.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
