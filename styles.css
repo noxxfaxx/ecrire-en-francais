@@ -191,24 +191,13 @@ main {
 
 .study-item {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0.65rem;
   padding: 0.7rem 0.75rem;
   border-radius: 12px;
   background: #fff;
   border: 1px solid #e8dfd0;
-  transition: border-color 0.15s, transform 0.15s;
-}
-
-.study-item:hover {
-  border-color: var(--blue);
-  transform: translateY(-1px);
-}
-
-.study-item.is-speaking {
-  border-color: var(--coral);
-  background: #fff4ef;
 }
 
 .study-emoji {
@@ -234,24 +223,6 @@ main {
   letter-spacing: 0.01em;
 }
 
-.study-speak {
-  width: 2.35rem;
-  height: 2.35rem;
-  border: 0;
-  border-radius: 50%;
-  background: #e4f1f5;
-  color: var(--blue-deep);
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.12s;
-}
-
-.study-speak:hover {
-  background: var(--blue);
-  color: #fff;
-  transform: scale(1.06);
-}
-
 .practice-head {
   margin-top: 1.75rem;
   animation: rise 0.7s ease 0.12s both;
@@ -263,16 +234,6 @@ main {
   gap: 1rem;
   margin-top: 0.9rem;
   animation: rise 0.7s ease 0.14s both;
-}
-
-@media (max-width: 560px) {
-  .study-head {
-    align-items: stretch;
-  }
-
-  .study-head .btn {
-    width: 100%;
-  }
 }
 
 .ex-card {

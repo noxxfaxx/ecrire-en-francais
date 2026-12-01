@@ -12,7 +12,6 @@
   const els = {
     cards: document.getElementById("exercise-cards"),
     studyList: document.getElementById("study-list"),
-    readAllBtn: document.getElementById("read-all-btn"),
     topicTitle: document.getElementById("topic-title"),
     topicDesc: document.getElementById("topic-desc"),
     picker: document.querySelector(".exercise-picker"),
@@ -39,8 +38,6 @@
     scoreTotal: document.getElementById("score-total"),
     scoreMessage: document.getElementById("score-message"),
   };
-
-  let readAllToken = 0;
 
   const MODE_LABELS = {
     gaps: "Con letras",
@@ -82,11 +79,8 @@
     return item.es;
   }
 
-  function speakFrench(text, { onStart, onEnd } = {}) {
-    if (!window.speechSynthesis) {
-      if (onEnd) onEnd();
-      return;
-    }
+  function speakFrench(text) {
+    if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "fr-FR";
@@ -94,107 +88,25 @@
     const voices = window.speechSynthesis.getVoices();
     const fr = voices.find((v) => v.lang.toLowerCase().startsWith("fr"));
     if (fr) utter.voice = fr;
-    if (onStart) utter.onstart = onStart;
-    if (onEnd) utter.onend = onEnd;
-    utter.onerror = () => {
-      if (onEnd) onEnd();
-    };
     window.speechSynthesis.speak(utter);
-  }
-
-  if (window.speechSynthesis) {
-    window.speechSynthesis.onvoiceschanged = () => {};
-  }
-
-  function clearSpeakingHighlight() {
-    els.studyList.querySelectorAll(".study-item.is-speaking").forEach((el) => {
-      el.classList.remove("is-speaking");
-    });
-  }
-
-  function stopReadingAll() {
-    readAllToken += 1;
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    clearSpeakingHighlight();
-    els.readAllBtn.textContent = "🔊 Leer todos";
-    els.readAllBtn.disabled = false;
   }
 
   function renderStudyList() {
     const topic = TOPICS[state.topic];
-    stopReadingAll();
     els.studyList.innerHTML = "";
 
-    topic.items.forEach((item, index) => {
+    topic.items.forEach((item) => {
       const li = document.createElement("li");
       li.className = "study-item";
-      li.dataset.index = String(index);
-
-      const emoji = document.createElement("span");
-      emoji.className = "study-emoji";
-      emoji.textContent = item.emoji || "•";
-      emoji.setAttribute("aria-hidden", "true");
-
-      const texts = document.createElement("div");
-      texts.className = "study-texts";
-      texts.innerHTML = `
-        <p class="study-es">${spanishLabel(item)}</p>
-        <p class="study-fr">${item.fr}</p>
+      li.innerHTML = `
+        <span class="study-emoji" aria-hidden="true">${item.emoji || "•"}</span>
+        <div class="study-texts">
+          <p class="study-es">${spanishLabel(item)}</p>
+          <p class="study-fr">${item.fr}</p>
+        </div>
       `;
-
-      const speakBtn = document.createElement("button");
-      speakBtn.type = "button";
-      speakBtn.className = "study-speak";
-      speakBtn.setAttribute("aria-label", `Escuchar ${item.fr}`);
-      speakBtn.textContent = "🔊";
-      speakBtn.addEventListener("click", () => {
-        stopReadingAll();
-        clearSpeakingHighlight();
-        li.classList.add("is-speaking");
-        speakFrench(item.fr, {
-          onEnd: () => li.classList.remove("is-speaking"),
-        });
-      });
-
-      li.append(emoji, texts, speakBtn);
       els.studyList.appendChild(li);
     });
-  }
-
-  function readAllWords() {
-    const items = TOPICS[state.topic].items;
-    if (!items.length) return;
-
-    const token = ++readAllToken;
-    els.readAllBtn.textContent = "⏹ Detener";
-    let i = 0;
-
-    const playNext = () => {
-      if (token !== readAllToken) return;
-      if (i >= items.length) {
-        els.readAllBtn.textContent = "🔊 Leer todos";
-        clearSpeakingHighlight();
-        return;
-      }
-
-      const item = items[i];
-      const row = els.studyList.querySelector(`.study-item[data-index="${i}"]`);
-      clearSpeakingHighlight();
-      if (row) {
-        row.classList.add("is-speaking");
-        row.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }
-
-      speakFrench(item.fr, {
-        onEnd: () => {
-          if (token !== readAllToken) return;
-          i += 1;
-          setTimeout(playNext, 280);
-        },
-      });
-    };
-
-    playNext();
   }
 
   function renderPicker() {
@@ -234,7 +146,6 @@
   }
 
   function startExercise(exercise) {
-    stopReadingAll();
     state.exercise = exercise;
     state.queue = buildQueue(exercise);
     state.index = 0;
@@ -573,7 +484,6 @@
   }
 
   function goHome() {
-    stopReadingAll();
     els.workspace.classList.add("hidden");
     els.results.classList.add("hidden");
     els.picker.classList.remove("hidden");
@@ -587,14 +497,6 @@
       state.topic = btn.dataset.topic;
       goHome();
     });
-  });
-
-  els.readAllBtn.addEventListener("click", () => {
-    if (els.readAllBtn.textContent.includes("Detener")) {
-      stopReadingAll();
-      return;
-    }
-    readAllWords();
   });
 
   els.checkBtn.addEventListener("click", checkAnswer);
