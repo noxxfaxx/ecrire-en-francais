@@ -140,12 +140,139 @@ main {
   margin: 0.4rem 0 0;
 }
 
+.step-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.study-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.study-intro {
+  margin: 0.3rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.study-panel {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1.5px solid var(--line);
+  border-radius: calc(var(--radius) + 2px);
+  box-shadow: var(--shadow);
+  animation: rise 0.7s ease 0.1s both;
+}
+
+.study-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.study-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.55rem;
+}
+
+.study-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e8dfd0;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.study-item:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.study-item.is-speaking {
+  border-color: var(--coral);
+  background: #fff4ef;
+}
+
+.study-emoji {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.study-texts {
+  min-width: 0;
+}
+
+.study-es {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.study-fr {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.study-speak {
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 0;
+  border-radius: 50%;
+  background: #e4f1f5;
+  color: var(--blue-deep);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.study-speak:hover {
+  background: var(--blue);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.practice-head {
+  margin-top: 1.75rem;
+  animation: rise 0.7s ease 0.12s both;
+}
+
 .exercise-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 0.9rem;
   animation: rise 0.7s ease 0.14s both;
+}
+
+@media (max-width: 560px) {
+  .study-head {
+    align-items: stretch;
+  }
+
+  .study-head .btn {
+    width: 100%;
+  }
 }
 
 .ex-card {

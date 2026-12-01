@@ -25,9 +25,27 @@
   </nav>
 
   <main>
-    <section class="exercise-picker" aria-label="Elegir ejercicio">
+    <section class="exercise-picker" aria-label="Estudiar y practicar">
       <h2 id="topic-title">Los meses</h2>
-      <p id="topic-desc" class="topic-desc">Tres formas distintas de practicar cómo se escriben.</p>
+      <p id="topic-desc" class="topic-desc">Primero léelos; después practica escribiéndolos.</p>
+
+      <div class="study-panel" id="study-panel">
+        <div class="study-head">
+          <div>
+            <p class="step-label">Paso 1</p>
+            <h3 class="study-title">Lee y escucha</h3>
+            <p class="study-intro">Repasa cómo se escriben y suenan antes de los ejercicios.</p>
+          </div>
+          <button type="button" class="btn secondary" id="read-all-btn">🔊 Leer todos</button>
+        </div>
+        <ul class="study-list" id="study-list"></ul>
+      </div>
+
+      <div class="practice-head">
+        <p class="step-label">Paso 2</p>
+        <h3 class="study-title">Elige un ejercicio</h3>
+        <p class="study-intro">Cuando ya los hayas leído, practica escribiéndolos.</p>
+      </div>
       <div class="exercise-cards" id="exercise-cards"></div>
     </section>
 
