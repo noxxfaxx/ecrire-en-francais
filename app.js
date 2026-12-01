@@ -11,7 +11,6 @@
 
   const els = {
     cards: document.getElementById("exercise-cards"),
-    studyList: document.getElementById("study-list"),
     topicTitle: document.getElementById("topic-title"),
     topicDesc: document.getElementById("topic-desc"),
     picker: document.querySelector(".exercise-picker"),
@@ -72,13 +71,6 @@
     return `${item.emoji} ${item.es}`;
   }
 
-  function spanishLabel(item) {
-    if (state.topic === "numbers") {
-      return item.label ? `${item.es} — ${item.label}` : item.es;
-    }
-    return item.es;
-  }
-
   function speakFrench(text) {
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
@@ -91,21 +83,9 @@
     window.speechSynthesis.speak(utter);
   }
 
-  function renderStudyList() {
-    const topic = TOPICS[state.topic];
-    els.studyList.innerHTML = "";
-
-    topic.items.forEach((item) => {
-      const li = document.createElement("li");
-      li.className = "study-item";
-      li.innerHTML = `
-        <span class="study-emoji" aria-hidden="true">${item.emoji || "•"}</span>
-        <div class="study-texts">
-          <p class="study-es">${spanishLabel(item)}</p>
-          <p class="study-fr">${item.fr}</p>
-        </div>
-      `;
-      els.studyList.appendChild(li);
+  function showStudyList() {
+    document.querySelectorAll("[data-topic-list]").forEach((list) => {
+      list.classList.toggle("hidden", list.dataset.topicList !== state.topic);
     });
   }
 
@@ -113,7 +93,7 @@
     const topic = TOPICS[state.topic];
     els.topicTitle.textContent = topic.title;
     els.topicDesc.textContent = "Primero léelos; después practica escribiéndolos.";
-    renderStudyList();
+    showStudyList();
     els.cards.innerHTML = "";
 
     topic.exercises.forEach((ex) => {

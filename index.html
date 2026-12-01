@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -37,7 +37,54 @@
             <p class="study-intro">Repasa cómo se escriben en francés antes de practicar.</p>
           </div>
         </div>
-        <ul class="study-list" id="study-list"></ul>
+
+        <ul class="study-list" data-topic-list="months">
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">❄️</span><div class="study-texts"><p class="study-es">enero</p><p class="study-fr">janvier</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">💝</span><div class="study-texts"><p class="study-es">febrero</p><p class="study-fr">février</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🌱</span><div class="study-texts"><p class="study-es">marzo</p><p class="study-fr">mars</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🌧️</span><div class="study-texts"><p class="study-es">abril</p><p class="study-fr">avril</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🌸</span><div class="study-texts"><p class="study-es">mayo</p><p class="study-fr">mai</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">☀️</span><div class="study-texts"><p class="study-es">junio</p><p class="study-fr">juin</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🏖️</span><div class="study-texts"><p class="study-es">julio</p><p class="study-fr">juillet</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🌻</span><div class="study-texts"><p class="study-es">agosto</p><p class="study-fr">août</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">📚</span><div class="study-texts"><p class="study-es">septiembre</p><p class="study-fr">septembre</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🎃</span><div class="study-texts"><p class="study-es">octubre</p><p class="study-fr">octobre</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🍂</span><div class="study-texts"><p class="study-es">noviembre</p><p class="study-fr">novembre</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🎄</span><div class="study-texts"><p class="study-es">diciembre</p><p class="study-fr">décembre</p></div></li>
+        </ul>
+
+        <ul class="study-list hidden" data-topic-list="days">
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">1️⃣</span><div class="study-texts"><p class="study-es">lunes</p><p class="study-fr">lundi</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">2️⃣</span><div class="study-texts"><p class="study-es">martes</p><p class="study-fr">mardi</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">3️⃣</span><div class="study-texts"><p class="study-es">miércoles</p><p class="study-fr">mercredi</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">4️⃣</span><div class="study-texts"><p class="study-es">jueves</p><p class="study-fr">jeudi</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">5️⃣</span><div class="study-texts"><p class="study-es">viernes</p><p class="study-fr">vendredi</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">6️⃣</span><div class="study-texts"><p class="study-es">sábado</p><p class="study-fr">samedi</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">7️⃣</span><div class="study-texts"><p class="study-es">domingo</p><p class="study-fr">dimanche</p></div></li>
+        </ul>
+
+        <ul class="study-list hidden" data-topic-list="numbers">
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">1️⃣</span><div class="study-texts"><p class="study-es">1 — uno</p><p class="study-fr">un</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">2️⃣</span><div class="study-texts"><p class="study-es">2 — dos</p><p class="study-fr">deux</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">3️⃣</span><div class="study-texts"><p class="study-es">3 — tres</p><p class="study-fr">trois</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">4️⃣</span><div class="study-texts"><p class="study-es">4 — cuatro</p><p class="study-fr">quatre</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">5️⃣</span><div class="study-texts"><p class="study-es">5 — cinco</p><p class="study-fr">cinq</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">6️⃣</span><div class="study-texts"><p class="study-es">6 — seis</p><p class="study-fr">six</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">7️⃣</span><div class="study-texts"><p class="study-es">7 — siete</p><p class="study-fr">sept</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">8️⃣</span><div class="study-texts"><p class="study-es">8 — ocho</p><p class="study-fr">huit</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">9️⃣</span><div class="study-texts"><p class="study-es">9 — nueve</p><p class="study-fr">neuf</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">🔟</span><div class="study-texts"><p class="study-es">10 — diez</p><p class="study-fr">dix</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">11</span><div class="study-texts"><p class="study-es">11 — once</p><p class="study-fr">onze</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">12</span><div class="study-texts"><p class="study-es">12 — doce</p><p class="study-fr">douze</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">13</span><div class="study-texts"><p class="study-es">13 — trece</p><p class="study-fr">treize</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">14</span><div class="study-texts"><p class="study-es">14 — catorce</p><p class="study-fr">quatorze</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">15</span><div class="study-texts"><p class="study-es">15 — quince</p><p class="study-fr">quinze</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">16</span><div class="study-texts"><p class="study-es">16 — dieciséis</p><p class="study-fr">seize</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">17</span><div class="study-texts"><p class="study-es">17 — diecisiete</p><p class="study-fr">dix-sept</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">18</span><div class="study-texts"><p class="study-es">18 — dieciocho</p><p class="study-fr">dix-huit</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">19</span><div class="study-texts"><p class="study-es">19 — diecinueve</p><p class="study-fr">dix-neuf</p></div></li>
+          <li class="study-item"><span class="study-emoji" aria-hidden="true">20</span><div class="study-texts"><p class="study-es">20 — veinte</p><p class="study-fr">vingt</p></div></li>
+        </ul>
       </div>
 
       <div class="practice-head">
@@ -94,7 +141,7 @@
     <p>Escribe sin mayúsculas ni acentos si quieres — aceptamos las dos formas.</p>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

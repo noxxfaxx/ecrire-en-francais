@@ -168,7 +168,6 @@ main {
   border: 1.5px solid var(--line);
   border-radius: calc(var(--radius) + 2px);
   box-shadow: var(--shadow);
-  animation: rise 0.7s ease 0.1s both;
 }
 
 .study-head {
@@ -225,7 +224,6 @@ main {
 
 .practice-head {
   margin-top: 1.75rem;
-  animation: rise 0.7s ease 0.12s both;
 }
 
 .exercise-cards {
@@ -233,7 +231,6 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
   margin-top: 0.9rem;
-  animation: rise 0.7s ease 0.14s both;
 }
 
 .ex-card {
